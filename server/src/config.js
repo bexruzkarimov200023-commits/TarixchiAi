@@ -7,6 +7,10 @@ export const ROOT = path.join(here, '..', '..');
 dotenv.config({ path: path.join(ROOT, '.env'), quiet: true });
 
 const env = process.env;
+const productionFrontendUrl = process.env.NODE_ENV === 'production'
+  ? 'https://tarixchi-2aw6cp3jk-bexruzkarimov200023-1857s-projects.vercel.app'
+  : '';
+const webAppUrl = env.WEBAPP_URL?.trim().replace(/\/$/, '') || productionFrontendUrl;
 
 export const config = {
   port: Number(env.PORT) || 5000,
@@ -18,7 +22,7 @@ export const config = {
   ttsProvider: env.TTS_PROVIDER || 'uzbek', // uzbek | openai | off
   sttModel: env.STT_MODEL || 'whisper-1',
   botToken: env.BOT_TOKEN?.trim() || '',
-  webAppUrl: env.WEBAPP_URL?.trim().replace(/\/$/, '') || '',
+  webAppUrl,
   googleClientId: env.GOOGLE_CLIENT_ID?.trim() || '',
   adminEmail: env.ADMIN_EMAIL?.trim().toLowerCase() || '',
   adminPasswordHash: env.ADMIN_PASSWORD_HASH?.trim() || '',
@@ -29,7 +33,7 @@ export const config = {
     user: env.SMTP_USER?.trim() || '',
     pass: env.SMTP_PASS?.replace(/\s/g, '') || '',
   },
-  siteUrl: (env.SITE_URL?.trim() || env.WEBAPP_URL?.trim() || 'http://localhost:3000').replace(/\/$/, ''),
+  siteUrl: (env.SITE_URL?.trim() || webAppUrl || 'http://localhost:3000').replace(/\/$/, ''),
   runBot: env.RUN_BOT !== 'false',
   dbFile: env.DB_FILE || path.join(here, '..', 'data', 'db.json'),
 };

@@ -6,7 +6,11 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const envFile = path.join(root, '.env');
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-const backend = process.env.BACKEND_URL || 'http://127.0.0.1:5000';
+const backend =
+  process.env.BACKEND_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://tarixaiserver-production.up.railway.app'
+    : 'http://127.0.0.1:5000');
 
 const allowedDevOrigins = ['*.trycloudflare.com', '*.ngrok-free.app', '*.ngrok-free.dev', '*.ngrok.app'];
 try {

@@ -29,9 +29,12 @@ Keyin http://localhost:3000 ni oching. Tayyor versiya uchun: `npm run build`, so
 | `TTS_PROVIDER` | `uzbek` (standart, kalitsiz), `openai` yoki `off` |
 | `GOOGLE_CLIENT_ID` | Google orqali kirish uchun, pastga qarang |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET` | `npm run admin` o‘zi to‘ldiradi |
-| `BOT_TOKEN`, `WEBAPP_URL` | Telegram uchun, pastga qarang |
+| `BACKEND_URL` | Frontend API serveri; production’da Railway manzili standart sifatida ishlatiladi |
+| `BOT_TOKEN`, `WEBAPP_URL` | Telegram uchun; `WEBAPP_URL` — frontend saytingizning HTTPS manzili, server manzili emas |
 
 Ikkala AI kaliti ham kiritilsa, Gemini ishlatiladi. Kalit bo‘lmasa ilova demo rejimda, tayyor darslar bilan ishlaydi.
+
+Production frontend manzili `https://tarixchi-2aw6cp3jk-bexruzkarimov200023-1857s-projects.vercel.app`, API server manzili esa `https://tarixaiserver-production.up.railway.app`. Frontend deploy sozlamalarida `BACKEND_URL` ga Railway manzilini, Railway server sozlamalarida `WEBAPP_URL` va `SITE_URL` ga Vercel manzilini kiriting. Kod bu manzillarni production fallback sifatida ham ishlatadi; hosting environment variables orqali o‘zgartirish mumkin.
 
 `uzbek` ovozi Microsoft Edge’ning norasmiy ulanishidan foydalanadi: bepul, lekin kafolatlanmagan. Ko‘p foydalanuvchili ishga tushirishdan oldin rasmiy Azure Speech’ga o‘tish tavsiya etiladi (`server/src/voice.js`).
 

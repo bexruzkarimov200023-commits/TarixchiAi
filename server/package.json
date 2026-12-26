@@ -1,0 +1,23 @@
+{
+  "name": "@tarixai/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.0.0",
+    "express-rate-limit": "^8.0.0",
+    "jose": "^6.3.1",
+    "msedge-tts": "^2.1.1",
+    "multer": "^2.0.0",
+    "nodemailer": "^11.4.0",
+    "openai": "^7.0.0"
+  }
+}

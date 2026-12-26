@@ -1,0 +1,16 @@
+{
+  "name": "tarixai",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["server", "client", "bot"],
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "concurrently -k -n server,client -c yellow,cyan \"npm run start -w server\" \"npm run start -w client\"",
+    "bot": "npm run start -w bot",
+    "admin": "node server/set-admin.js",
+    "test": "npm test -w server"
+  },
+  "devDependencies": { "concurrently": "^9.0.0" }
+}

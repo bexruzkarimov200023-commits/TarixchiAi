@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0b192c;
+  --color-deep: #071120;
+  --color-panel: #12263f;
+  --color-line: #27405f;
+  --color-gold: #d4af37;
+  --color-sand: #f3e3b0;
+  --color-jade: #2fbf9b;
+  --color-ember: #ff8a4c;
+  --color-rose: #ff7a7a;
+  --color-ink: #eef3fa;
+  --color-mist: #a9bbd2;
+  --font-display: "El Messiri Variable", serif;
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; --nav: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+
+@layer base {
+* { -webkit-tap-highlight-color: transparent; }
+body { background: var(--color-night); color: var(--color-ink); font-family: var(--font-sans); overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+:focus-visible { outline: 2px solid var(--color-sand); outline-offset: 3px; }
+[hidden] { display: none !important; }
+}
+
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@layer components {
+/* ---------- Fon ---------- */
+.aurora { position: absolute; inset: -30%; opacity: .55; will-change: transform;
+  background:
+    radial-gradient(38% 30% at 25% 30%, #0f6b5c88, transparent 70%),
+    radial-gradient(34% 28% at 78% 22%, #234f9c80, transparent 70%),
+    radial-gradient(30% 24% at 60% 82%, #8a6a1a55, transparent 70%);
+  animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(5%, -4%, 0) rotate(9deg) scale(1.1); } }
+
+/* ---------- Kartalar ---------- */
+.card { position: relative; background: linear-gradient(160deg, #16304dee, #0d1e35ee); border: 1px solid var(--color-line); border-radius: 1.1rem; }
+.card-gold { border-color: transparent;
+  background: linear-gradient(160deg, #16304d, #0d1e35) padding-box,
+    conic-gradient(from var(--spin), #d4af3722, #f3e3b0, #d4af3722 30%, #d4af3722 50%, #d4af37, #d4af3722 80%) border-box;
+  animation: spin-border 7s linear infinite; }
+@keyframes spin-border { to { --spin: 360deg; } }
+
+.tilt { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--shine, 0); transition: opacity .3s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #f3e3b02e, transparent 70%); }
+
+.btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .6rem 1.25rem; border-radius: .85rem; font-weight: 600; transition: transform .16s, box-shadow .25s, background-color .2s, border-color .2s; }
+.btn:active:not(:disabled) { transform: scale(.95); }
+.btn-gold { position: relative; overflow: hidden; isolation: isolate; color: #1b1503; background: linear-gradient(180deg, #ecd071, #d4af37 55%, #b8932a); box-shadow: 0 6px 22px -8px #d4af37aa, inset 0 1px #fff6; }
+.btn-gold::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 -60%; width: 40%; background: linear-gradient(100deg, transparent, #fff9, transparent); transform: skewX(-18deg); animation: sheen 4.2s ease-in-out infinite; }
+@keyframes sheen { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+.btn-line { border: 1px solid var(--color-line); background: #12263fcc; color: var(--color-ink); }
+.btn-line:hover { border-color: var(--color-gold); }
+
+/* ---------- Kirish animatsiyalari ---------- */
+.rise { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 65ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+.pop { animation: pop .45s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.shake { animation: shake .45s; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.turn { animation: turn 40s linear infinite; transform-origin: center; transform-box: fill-box; }
+.turn-back { animation: turn 26s linear infinite reverse; transform-origin: center; transform-box: fill-box; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.float { animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-7px); } }
+.twinkle { animation: twinkle 3s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.7s); }
+@keyframes twinkle { 50% { opacity: .25; } }
+
+.gold-text { background: linear-gradient(100deg, #d4af37 20%, #fff3c9 45%, #d4af37 70%) 0 / 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gold 6s linear infinite; }
+@keyframes gold { to { background-position: -220% 0; } }
+
+.flame { animation: flame 1.3s ease-in-out infinite; transform-origin: 50% 90%; filter: drop-shadow(0 0 9px #ff8a4c); }
+@keyframes flame { 0%, 100% { transform: scale(1) rotate(-2deg); } 35% { transform: scale(1.09, 1.14) rotate(3deg); } 70% { transform: scale(.96, 1.05) rotate(-3deg); } }
+
+.pulse-ring::before, .pulse-ring::after { content: ""; position: absolute; inset: 0; border-radius: 999px; border: 2px solid currentColor; animation: pulse-ring 1.8s ease-out infinite; }
+.pulse-ring::after { animation-delay: .9s; }
+@keyframes pulse-ring { from { opacity: .8; } to { transform: scale(1.9); opacity: 0; } }
+
+.eq i { display: inline-block; width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: eq .8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.23s); }
+@keyframes eq { from { transform: scaleY(.25); } }
+.dots i { width: .5rem; height: .5rem; border-radius: 99px; background: var(--color-gold); animation: dots 1s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); }
+@keyframes dots { 40% { transform: translateY(-7px); } }
+
+.word { transition: color .3s, opacity .3s, text-shadow .3s; }
+.word-now { color: var(--color-sand); text-shadow: 0 0 16px #d4af37; }
+
+/* ---------- Karusel: markazdagi karta kattaradi ---------- */
+.carousel { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem max(1rem, calc(50% - 8.5rem)) 1.5rem; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { flex: 0 0 17rem; scroll-snap-align: center; }
+@media (width < 64rem) {
+  @supports (animation-timeline: view()) {
+    .carousel > * { animation: cover linear both; animation-timeline: view(inline); }
+    @keyframes cover {
+      0% { transform: perspective(900px) rotateY(38deg) scale(.8); opacity: .45; }
+      50% { transform: none; opacity: 1; }
+      100% { transform: perspective(900px) rotateY(-38deg) scale(.8); opacity: .45; }
+    }
+  }
+}
+@media (width >= 64rem) {
+  .carousel { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; padding-inline: 0; }
+}
+
+/* ---------- Kirish darvozasi ---------- */
+.gate { position: fixed; inset: 0; z-index: 60; perspective: 1400px; }
+.gate-door { position: absolute; top: 0; bottom: 0; width: 50.2%; overflow: hidden; background: linear-gradient(180deg, #14304f, #0a1729); transition: transform 1.25s cubic-bezier(.7,0,.2,1); }
+.gate-door:first-child { left: 0; transform-origin: left; border-right: 2px solid var(--color-gold); }
+.gate-door:nth-child(2) { right: 0; transform-origin: right; border-left: 2px solid var(--color-gold); }
+.gate-title { transition: opacity .4s, transform .6s; }
+.gate-open { pointer-events: none; }
+.gate-open .gate-door:first-child { transform: rotateY(-105deg); }
+.gate-open .gate-door:nth-child(2) { transform: rotateY(105deg); }
+.gate-open .gate-title { opacity: 0; transform: scale(1.35); }
+
+/* ---------- Bildirishnomalar ---------- */
+.xp-float { animation: xp-float 1.7s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes xp-float { 0% { opacity: 0; transform: translateY(30px) scale(.5); } 20% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px); } }
+.rays { background: repeating-conic-gradient(#d4af3738 0 9deg, transparent 9deg 22.5deg); -webkit-mask: radial-gradient(circle, #000 15%, transparent 68%); mask: radial-gradient(circle, #000 15%, transparent 68%); animation: turn 24s linear infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
